@@ -914,7 +914,7 @@ section, .card[id] { scroll-margin-top: 84px; }
   .hero__copy { padding: 20px 0 22px; }
   .hero h1 { margin-bottom: 10px; }
   .hero__lead { font-size: 1.02rem; margin-bottom: 18px; }
-  .hero .btn-wa { min-height: 50px; }
+  .hero .btn-light { min-height: 50px; }
 }
 @media (max-width: 380px) {
   .brand__mark { width: 36px; height: 36px; }
@@ -938,7 +938,7 @@ section, .card[id] { scroll-margin-top: 84px; }
   .steps__list { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .shots { grid-template-columns: repeat(3, 1fr); }
   .footer__grid { grid-template-columns: 1.1fr 1fr; align-items: center; }
-  .hero .btn-wa { width: auto; }
+  .hero .btn-light { width: auto; }
   .hero__actions { grid-template-columns: auto auto; justify-content: start; }
   .camaras__grid { grid-template-columns: 1fr 1fr; }
   .ticks--two { grid-template-columns: 1fr 1fr; gap: 8px 22px; }
@@ -1220,7 +1220,8 @@ h1, h2, h3 { text-wrap: balance; }
 .hero__link:hover svg { transform: translateY(3px); }
 
 /* Botón discreto de WhatsApp: blanco, con el ícono verde. El verde lleno
-   queda solo para el inicio, el formulario y el botón flotante. */
+   queda solo para el formulario y el botón flotante; el del inicio también
+   es blanco (btn-light), a pedido. */
 .btn-soft,
 .btn-light {
   display: inline-flex;

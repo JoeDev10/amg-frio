@@ -112,7 +112,7 @@ Dos cosas a tener en cuenta antes:
 - **No hay mapa.** Se sacó a pedido y no se vuelve a agregar.
 - **No hay datos inventados.** Ni años de experiencia, ni matrícula, ni cantidad de clientes, ni reseñas, ni garantías, ni urgencias 24 horas, ni precios. La competencia del rubro publica varias de esas cosas; acá no se ponen hasta que Martín las confirme.
 - **No hay «Llamar ahora» ni barra de llamar.** Se sacaron a pedido: la página no tiene que ser «llame ya». El teléfono queda en un renglón discreto debajo del formulario y en el pie.
-- **Pocos botones verdes.** El verde lleno de WhatsApp va solo en el inicio, el formulario y el botón flotante. Los de cada sección son blancos (`btn-soft`), y el del cierre también (`btn-light`).
+- **Pocos botones verdes.** El verde lleno de WhatsApp va solo en el formulario y el botón flotante. Los de cada sección son blancos (`btn-soft`), y los del inicio y el cierre también (`btn-light`).
 - **No hay planes de mantenimiento.** Se sacaron a pedido. La sección explica qué incluye cada visita y se arma la propuesta por WhatsApp.
 - **Trabajos, Antes y después, Reseñas y Clientes están ocultos**, no borrados. Se activan desde `config.js` cuando haya material real.
 
