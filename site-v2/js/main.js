@@ -291,7 +291,7 @@
   /* Las secciones de rubro: cámaras, comercio, aire y mantenimiento. La foto
      sale del servicio que nombra `servicio`, para no incrustar el mismo
      archivo dos veces. El botón es el discreto (btn-soft): el verde lleno
-     queda para el formulario y el botón flotante. */
+     queda solo para el botón flotante. */
   (cfg.rubros || []).forEach(function (rubro) {
     var caja = document.getElementById(rubro.id + "-cuerpo");
     if (!caja) return;

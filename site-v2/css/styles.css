@@ -1220,8 +1220,8 @@ h1, h2, h3 { text-wrap: balance; }
 .hero__link:hover svg { transform: translateY(3px); }
 
 /* Botón discreto de WhatsApp: blanco, con el ícono verde. El verde lleno
-   queda solo para el formulario y el botón flotante; el del inicio también
-   es blanco (btn-light), a pedido. */
+   queda solo para el botón flotante; el del inicio (btn-light) y el del
+   formulario también son blancos, a pedido. */
 .btn-soft,
 .btn-light {
   display: inline-flex;
@@ -1252,6 +1252,11 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .btn-light:hover { background: var(--ice); color: var(--navy); }
 .zonas .btn-soft { margin-top: 18px; }
+/* El del formulario tiene el texto más largo: en el celu se achica un poco
+   para que entre en un renglón. */
+@media (max-width: 419px) {
+  #contacto .btn-soft { padding-inline: 12px; font-size: 1rem; }
+}
 
 /* Franja de confianza: en el celu, dos por dos con el ícono arriba. */
 @media (max-width: 879px) {
