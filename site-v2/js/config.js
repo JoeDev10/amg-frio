@@ -376,7 +376,7 @@ window.SITE_CONFIG = {
       titulo: "Cámaras frigoríficas",
       descripcion: "Armado, instalación, reparación y mantenimiento de cámaras frigoríficas.",
       imagen: "img/servicios/camaras.webp",
-      alt: "Interior de una cámara de frío con estanterías y paredes claras",
+      alt: "Cámara frigorífica de paneles blancos con evaporador y puerta",
       mensaje: "Hola, necesito consultar por una cámara frigorífica.",
       destacado: true,
       enGrilla: false
@@ -396,7 +396,7 @@ window.SITE_CONFIG = {
       titulo: "Aires acondicionados",
       descripcion: "Instalación, mantenimiento, limpieza, diagnóstico de fallas y reparación.",
       imagen: "img/servicios/aires.webp",
-      alt: "Aire acondicionado split instalado en lo alto de una pared",
+      alt: "Aire acondicionado split funcionando en una pared",
       mensaje: "Hola, necesito consultar por un aire acondicionado.",
       destacado: false
     },
@@ -405,7 +405,7 @@ window.SITE_CONFIG = {
       titulo: "Refrigeración comercial",
       descripcion: "Heladeras exhibidoras, freezers, vitrinas y equipos de comercios.",
       imagen: "img/servicios/comercial.webp",
-      alt: "Heladera exhibidora con bebidas en un comercio",
+      alt: "Heladera exhibidora de bebidas junto a una heladera de acero inoxidable",
       mensaje: "Hola, necesito consultar por refrigeración comercial.",
       destacado: false
     },

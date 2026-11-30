@@ -1483,3 +1483,98 @@ h1, h2, h3 { text-wrap: balance; }
   .hero__link svg,
   .triage__go { transition: none; }
 }
+
+/* ---- Inicio estilo concesionaria (como hudsoncars.com.ar) ----
+   El encabezado va transparente encima de la foto y se vuelve blanco
+   apenas se baja (is-stuck) o se abre el menú. La foto se ve clara en el
+   medio: solo se oscurece arriba, donde va el logo, y abajo, donde va el
+   texto. Los botones van uno al lado del otro. */
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) {
+  background: linear-gradient(to bottom, rgba(5, 14, 36, 0.55), rgba(5, 14, 36, 0));
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__name,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__tag { color: #fff; }
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__mark { filter: brightness(0) invert(1); }
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::before,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::after { background: #fff; }
+.site-header { transition: height 0.3s var(--salida, ease), box-shadow 0.3s ease, background-color 0.3s ease; }
+
+/* La foto sube por detrás del encabezado. */
+.hero { margin-top: calc(-1 * var(--header-h)); }
+.hero__copy {
+  min-height: 72svh;
+  padding: calc(var(--header-h) + 24px) 0 26px;
+  justify-content: flex-end;
+}
+.hero__media::after {
+  background: linear-gradient(to bottom,
+    rgba(5, 14, 36, 0.50) 0,
+    rgba(5, 14, 36, 0) 150px,
+    rgba(5, 14, 36, 0) 30%,
+    rgba(5, 14, 36, 0.72) 58%,
+    rgba(5, 14, 36, 0.94) 100%);
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 7.4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.hero__eyebrow { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+.hero__lead { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.hero .hero__actions > a {
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+.hero__link {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.hero__link:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.hero .btn-light { width: auto; }
+@media (max-width: 719px) {
+  .hero .hero__actions > a { font-size: 0.98rem; padding-inline: 16px; }
+}
+
+@media (min-width: 720px) {
+  .hero .hero__actions > a { flex: 0 0 auto; }
+}
+
+@media (min-width: 960px) {
+  .hero__copy {
+    min-height: 640px;
+    padding: calc(var(--header-h) + 40px) 0 56px;
+    justify-content: flex-end;
+  }
+  .hero__copy > * { max-width: 44rem; }
+  .hero__media img { object-position: 62% 40%; }
+  .site-header:not(.is-stuck) .site-nav a { color: #fff; }
+  .site-header:not(.is-stuck) .site-nav a::after { background: #fff; }
+  .site-header:not(.is-stuck) .nav-dot { color: rgba(255, 255, 255, 0.7); }
+  .hero__media::after {
+    background:
+      linear-gradient(to bottom, rgba(5, 14, 36, 0.55) 0, rgba(5, 14, 36, 0) 160px),
+      linear-gradient(90deg, rgba(5, 14, 36, 0.70) 0, rgba(5, 14, 36, 0.25) 60%, rgba(5, 14, 36, 0.05) 100%),
+      linear-gradient(to bottom, rgba(5, 14, 36, 0) 40%, rgba(5, 14, 36, 0.80) 100%);
+  }
+}
+/* En el celu el botón dice solo «WhatsApp» para entrar al lado del otro;
+   el aria-label conserva el texto entero para los lectores de pantalla. */
+@media (max-width: 719px) {
+  .solo-grande { display: none; }
+  .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+}
