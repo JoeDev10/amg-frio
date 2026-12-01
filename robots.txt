@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /site-v2/
+
+Sitemap: https://amgfrio.com/sitemap.xml
