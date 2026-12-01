@@ -1779,12 +1779,12 @@ h1, h2, h3 { text-wrap: balance; }
    dónde empieza cada una sin líneas de más. «Cómo trabajamos» es la única
    franja oscura en el medio de la página. */
 #folletos,
-#comercio,
-#mantenimiento,
-#zonas,
-#contacto { background: #f3f7fb; }
 #camaras,
 #aire,
+#zonas,
+#contacto { background: #f3f7fb; }
 #nosotros,
+#comercio,
+#mantenimiento,
 #diagnostico,
 #preguntas { background: #fff; }
