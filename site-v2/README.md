@@ -77,7 +77,7 @@ El `schema-faq` solo incluye preguntas con respuesta confirmada. Las dos que est
 
 ## Fotos
 
-Las imágenes de servicios y del inicio son fotos libres (Pexels), livianas en WebP, o ilustraciones SVG. No son trabajos de AMG Frío.
+La foto del inicio es libre (Pexels). Las de los servicios (cámaras, heladeras, aire y mantenimiento) se generaron con IA en Canva, en el estilo de los folletos. Ninguna es un trabajo de AMG Frío.
 
 Reemplazalas por fotos reales de Martín:
 
@@ -91,10 +91,8 @@ Reemplazalas por fotos reales de Martín:
 
 Créditos de las fotos de stock, para reemplazar:
 
-- Inicio y mantenimiento: José Andrés Pacheco Cortes, Pexels
-- Cámara de frío: Anna Shvets, Pexels
-- Aire acondicionado: NEOSiAM, Pexels
-- Heladera exhibidora: Erik Mclean, Pexels
+- Inicio: José Andrés Pacheco Cortes, Pexels
+- Cámaras, heladeras, aire y mantenimiento: generadas con IA en Canva (diciembre de 2026)
 
 Los trabajos de la galería no se inventan: se cargan en `trabajos` cuando haya fotos.
 

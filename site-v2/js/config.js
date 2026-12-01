@@ -343,7 +343,7 @@ window.SITE_CONFIG = {
       titulo: "Cámaras frigoríficas",
       descripcion: "Armado, instalación, reparación y mantenimiento de cámaras frigoríficas.",
       imagen: "img/servicios/camaras.webp",
-      alt: "Cámara frigorífica de paneles blancos con evaporador y puerta",
+      alt: "Cámara frigorífica de paneles blancos con su equipo de frío arriba, en un depósito",
       mensaje: "Hola, necesito consultar por una cámara frigorífica.",
       destacado: true,
       enGrilla: false
@@ -353,7 +353,7 @@ window.SITE_CONFIG = {
       titulo: "Mantenimiento para comercios",
       descripcion: "Mantenimiento preventivo y visitas programadas para que el frío de tu negocio no se corte.",
       imagen: "img/servicios/mantenimiento.webp",
-      alt: "Unidad exterior de un equipo de refrigeración en servicio",
+      alt: "Técnico revisando con manómetros la presión de un equipo de frío de un comercio",
       mensaje: "Hola, necesito consultar por mantenimiento preventivo para mi comercio.",
       destacado: true,
       enGrilla: false
@@ -363,7 +363,7 @@ window.SITE_CONFIG = {
       titulo: "Aire acondicionado",
       descripcion: "Instalación, mantenimiento, limpieza, diagnóstico de fallas y reparación.",
       imagen: "img/servicios/aires.webp",
-      alt: "Aire acondicionado split funcionando en una pared",
+      alt: "Split instalado en la pared de un living, con la unidad exterior en el balcón",
       mensaje: "Hola, necesito consultar por un aire acondicionado.",
       destacado: false
     },
@@ -372,7 +372,7 @@ window.SITE_CONFIG = {
       titulo: "Heladeras comerciales",
       descripcion: "Heladeras exhibidoras, freezers, vitrinas y equipos de comercios.",
       imagen: "img/servicios/comercial.webp",
-      alt: "Heladera exhibidora de bebidas junto a una heladera de acero inoxidable",
+      alt: "Heladeras exhibidoras de bebidas y una vitrina refrigerada en un comercio",
       mensaje: "Hola, necesito consultar por refrigeración comercial.",
       destacado: false
     },
