@@ -343,7 +343,7 @@ window.SITE_CONFIG = {
       titulo: "Cámaras frigoríficas",
       descripcion: "Armado, instalación, reparación y mantenimiento de cámaras frigoríficas.",
       imagen: "img/servicios/camaras.webp",
-      alt: "Cámara frigorífica de paneles blancos con su equipo de frío arriba, en un depósito",
+      alt: "Interior de una cámara frigorífica con el evaporador en el techo y estanterías con mercadería",
       mensaje: "Hola, necesito consultar por una cámara frigorífica.",
       destacado: true,
       enGrilla: false
@@ -363,7 +363,7 @@ window.SITE_CONFIG = {
       titulo: "Aire acondicionado",
       descripcion: "Instalación, mantenimiento, limpieza, diagnóstico de fallas y reparación.",
       imagen: "img/servicios/aires.webp",
-      alt: "Split instalado en la pared de un living, con la unidad exterior en el balcón",
+      alt: "Unidad exterior de un aire acondicionado split instalada en la pared con su ménsula",
       mensaje: "Hola, necesito consultar por un aire acondicionado.",
       destacado: false
     },
