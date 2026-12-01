@@ -45,41 +45,8 @@ window.SITE_CONFIG = {
     "Capital Federal"
   ],
 
-  /* Los tres caminos del inicio: lo primero que ve el que entra.
-     Tres opciones grandes con foto, una por rubro, y cada una baja derecho
-     a su parte. Son tres a propósito: con más, el que entra no elige.
-     Para cambiar el orden, mové el bloque entero. */
-  caminos: {
-    titulo: "¿Qué venís a hacer?",
-    bajada: "Tocá el que va con tu equipo.",
-    items: [
-      /* `foto` es el id del servicio de más abajo del que sale la imagen.
-         Se reusa a propósito: si se repitiera la ruta, el archivo suelto
-         quedaría incrustado dos veces y la página pesaría 112 KB de más.
-         Cambiar la foto del servicio cambia también la del camino. */
-      {
-        titulo: "Cámaras frigoríficas",
-        nota: "Armado, reparación y mantenimiento",
-        foto: "camaras",
-        destino: "#camaras"
-      },
-      {
-        titulo: "Heladeras y equipos de comercio",
-        nota: "Exhibidoras, freezers y vitrinas",
-        foto: "comercial",
-        destino: "#comercio"
-      },
-      {
-        titulo: "Aire acondicionado",
-        nota: "Instalación, limpieza y reparación",
-        foto: "aires",
-        destino: "#aire"
-      }
-    ]
-  },
-
   /* Las secciones que tienen foto, lista y un botón: las tres a las que
-     llevan los caminos del inicio, más mantenimiento. Todas con el mismo
+     llevan los folletos del inicio, más mantenimiento. Todas con el mismo
      orden: primero qué hacemos, después el botón.
 
      `id` es el de la sección en index.html (se llena #<id>-cuerpo).
@@ -106,8 +73,8 @@ window.SITE_CONFIG = {
     {
       id: "comercio",
       servicio: "comercial",
-      titulo: "Heladeras y equipos de comercio",
-      bajada: "Heladeras exhibidoras, freezers, vitrinas y equipos de comercios.",
+      titulo: "Heladeras comerciales",
+      bajada: "Exhibidoras, freezers, vitrinas y equipos de comercio.",
       puntos: [
         "Heladeras exhibidoras",
         "Freezers y congeladores",
@@ -170,17 +137,17 @@ window.SITE_CONFIG = {
   confianza: [
     {
       icono: "truck",
-      titulo: "Herramientas propias",
-      detalle: "Diagnosticamos en el lugar."
+      titulo: "Movilidad propia",
+      detalle: "Vamos con herramientas y equipo."
     },
     {
-      icono: "pin",
-      titulo: "Base en Berazategui",
-      detalle: "Zona Sur y Capital Federal."
+      icono: "snow",
+      titulo: "Diagnóstico en el lugar",
+      detalle: "Revisamos el equipo donde está."
     },
     {
       icono: "store",
-      titulo: "Comercios y hogares",
+      titulo: "Hogares y comercios",
       detalle: "De un split a una cámara."
     },
     {
@@ -393,7 +360,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "aires",
-      titulo: "Aires acondicionados",
+      titulo: "Aire acondicionado",
       descripcion: "Instalación, mantenimiento, limpieza, diagnóstico de fallas y reparación.",
       imagen: "img/servicios/aires.webp",
       alt: "Aire acondicionado split funcionando en una pared",
@@ -402,7 +369,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "comercial",
-      titulo: "Refrigeración comercial",
+      titulo: "Heladeras comerciales",
       descripcion: "Heladeras exhibidoras, freezers, vitrinas y equipos de comercios.",
       imagen: "img/servicios/comercial.webp",
       alt: "Heladera exhibidora de bebidas junto a una heladera de acero inoxidable",

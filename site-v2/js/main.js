@@ -535,7 +535,7 @@
       });
     }, { threshold: 0.05 });
 
-    document.querySelectorAll("main .section, .closer").forEach(function (section) {
+    document.querySelectorAll("main .section").forEach(function (section) {
       section.classList.add("reveal");
       revealObserver.observe(section);
     });

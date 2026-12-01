@@ -1773,3 +1773,18 @@ h1, h2, h3 { text-wrap: balance; }
   .site-header:not(.is-stuck) .nav-dot { color: rgba(255, 255, 255, 0.7); }
   .hero__copy { min-height: 0; padding-bottom: 64px; }
 }
+
+/* ---- Ritmo de fondos ----
+   Las secciones se alternan blanco y celeste muy claro, para que se note
+   dónde empieza cada una sin líneas de más. «Cómo trabajamos» es la única
+   franja oscura en el medio de la página. */
+#folletos,
+#comercio,
+#mantenimiento,
+#zonas,
+#contacto { background: #f3f7fb; }
+#camaras,
+#aire,
+#nosotros,
+#diagnostico,
+#preguntas { background: #fff; }
