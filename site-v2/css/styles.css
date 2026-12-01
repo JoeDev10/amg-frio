@@ -593,7 +593,7 @@ input, select, textarea {
   background: #fff;
 }
 textarea { min-height: 120px; resize: vertical; }
-::placeholder { color: #8396ab; }
+::placeholder { color: #5f7186; }
 .field-hint { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
 .field-error { color: var(--danger); font-size: 0.92rem; margin: 6px 0 0; font-weight: 600; }
 input[aria-invalid="true"],
@@ -1577,4 +1577,27 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 719px) {
   .solo-grande { display: none; }
   .hero h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+}
+
+/* Todo lo que se toca mide al menos 44 px de alto (24 px los enlaces sueltos
+   dentro de un texto). */
+.brand { min-height: 44px; }
+.footer__tel,
+.footer__phone,
+.contact-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* En los celus más chicos los botones se achican un poco para que el texto
+   entre en un renglón. */
+@media (max-width: 359px) {
+  .btn-soft,
+  .btn-light {
+    font-size: 0.9rem;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  #contacto .btn-soft { padding-inline: 10px; font-size: 0.88rem; }
+  .sin-360 { display: none; }
 }

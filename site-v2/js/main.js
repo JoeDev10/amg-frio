@@ -497,6 +497,8 @@
     var GRILLAS = "#caminos-grid, #trust-list, #triage-grid, .rubro .ticks, #steps-list, #zonas-list, .chips, .acc";
 
     document.querySelectorAll(GRILLAS).forEach(function (grilla) {
+      /* Lo plegado en «Ver más» no anima: al abrirse tiene que verse entero. */
+      if (grilla.closest("details")) return;
       var hijos = grilla.children;
       for (var i = 0; i < hijos.length; i++) {
         hijos[i].classList.add("rise");
@@ -520,7 +522,7 @@
           }, 650 + orden * 70);
         }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.05 });
 
     document.querySelectorAll("main .section, .closer").forEach(function (section) {
       section.classList.add("reveal");
@@ -528,6 +530,28 @@
     });
     document.querySelectorAll(".rise").forEach(function (el) {
       revealObserver.observe(el);
+    });
+    /* Quien entra con un enlace a una sección (#zonas) la ve ya armada, sin
+       esperar a que termine el desplazamiento ni la animación. */
+    var destino = null;
+    try { destino = location.hash ? document.querySelector(location.hash) : null; } catch (e) {}
+    if (destino) {
+      [destino].concat([].slice.call(destino.querySelectorAll(".rise, .reveal"))).forEach(function (el) {
+        el.classList.add("is-in");
+        el.style.transition = "none";
+        /* Después se le devuelve el transition para que el hover siga suave. */
+        setTimeout(function () { el.style.transition = ""; }, 100);
+      });
+    }
+    /* Lo que está plegado en «Ver más» no se cruza con la pantalla mientras
+       está cerrado: al abrirlo se muestra entero, sin esperar al scroll. */
+    document.querySelectorAll("details").forEach(function (det) {
+      det.addEventListener("toggle", function () {
+        if (!det.open) return;
+        det.querySelectorAll(".rise, .reveal").forEach(function (el) {
+          el.classList.add("is-in");
+        });
+      });
     });
   } else {
     document.querySelectorAll(".rise, .reveal").forEach(function (el) {
@@ -578,6 +602,12 @@
       clearTimeout(panel._fin);
       panel._fin = null;
     }
+    /* El aviso de fin de la animación anterior también se saca: si no, un
+       toque rápido deja vivo el «ocultar» de un cierre que ya se canceló. */
+    if (panel._alTerminar) {
+      panel.removeEventListener("transitionend", panel._alTerminar);
+      panel._alTerminar = null;
+    }
     panel.classList.remove("is-moving");
     panel.style.height = "";
     panel.style.overflow = "";
@@ -595,12 +625,11 @@
 
     function fin(ev) {
       if (ev && ev.propertyName !== "height") return;
-      panel.removeEventListener("transitionend", fin);
       limpiarPanel(panel, ocultarAlFinal);
     }
+    panel._alTerminar = fin;
     panel.addEventListener("transitionend", fin);
     panel._fin = setTimeout(function () {
-      panel.removeEventListener("transitionend", fin);
       limpiarPanel(panel, ocultarAlFinal);
     }, 500);
   }
@@ -729,7 +758,7 @@
       var text = buildConsulta({
         nombre: values.nombre,
         localidad: values.localidad,
-        comercio: (document.getElementById("comercio") || {}).value || "",
+        comercio: (document.getElementById("nombre-comercio") || {}).value || "",
         tipo: values["tipo-equipo"],
         ancho: (document.getElementById("ancho") || {}).value || "",
         largo: (document.getElementById("largo") || {}).value || "",
