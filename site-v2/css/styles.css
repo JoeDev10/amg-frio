@@ -1601,3 +1601,60 @@ h1, h2, h3 { text-wrap: balance; }
   #contacto .btn-soft { padding-inline: 10px; font-size: 0.88rem; }
   .sin-360 { display: none; }
 }
+
+/* Folletos: siempre enteros. La imagen ocupa el ancho de su tarjeta y la
+   altura sale sola de su proporción (nada de object-fit ni recortes). */
+.folletos { background: #f3f7fb; }
+.folletos__lista {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.folleto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.folleto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(11, 31, 77, 0.16);
+}
+.folleto__link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.folleto__link::after { content: " ↓"; white-space: pre; }
+.folleto__link:hover { text-decoration: underline; }
+.solo-chico { display: none; }
+
+/* En el celu se pasan de a uno deslizando; cada folleto se ve entero y
+   asoma el siguiente para que se note que hay más. */
+@media (max-width: 719px) {
+  .solo-chico { display: inline; }
+  .folletos__lista {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding: 4px 16px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .folleto {
+    flex: 0 0 min(80vw, 360px);
+    scroll-snap-align: start;
+  }
+}
