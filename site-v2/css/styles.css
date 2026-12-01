@@ -1658,3 +1658,31 @@ h1, h2, h3 { text-wrap: balance; }
     scroll-snap-align: start;
   }
 }
+
+/* Quiénes somos: foto de Martín al lado del texto; en el celu, arriba. */
+.nosotros__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.nosotros__foto { margin: 0; }
+.nosotros__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(11, 31, 77, 0.16);
+}
+.nosotros__foto figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+.nosotros__texto p { max-width: 60ch; }
+.nosotros__texto .btn-soft { margin-top: 8px; }
+@media (max-width: 719px) {
+  .nosotros__grid { grid-template-columns: 1fr; gap: 24px; }
+  .nosotros__foto { max-width: 340px; width: 100%; margin-inline: auto; }
+}
