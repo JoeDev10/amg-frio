@@ -1484,25 +1484,9 @@ h1, h2, h3 { text-wrap: balance; }
   .triage__go { transition: none; }
 }
 
-/* ---- Inicio estilo concesionaria (como hudsoncars.com.ar) ----
-   El encabezado va transparente encima de la foto y se vuelve blanco
-   apenas se baja (is-stuck) o se abre el menú. La foto se ve clara en el
-   medio: solo se oscurece arriba, donde va el logo, y abajo, donde va el
-   texto. Los botones van uno al lado del otro. */
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) {
-  background: linear-gradient(to bottom, rgba(5, 14, 36, 0.55), rgba(5, 14, 36, 0));
-  border-bottom-color: rgba(255, 255, 255, 0.16);
-}
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__name,
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__tag { color: #fff; }
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__mark { filter: brightness(0) invert(1); }
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger,
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::before,
-.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::after { background: #fff; }
+/* ---- Botones del inicio, uno al lado del otro ---- */
 .site-header { transition: height 0.3s var(--salida, ease), box-shadow 0.3s ease, background-color 0.3s ease; }
 
-/* La foto sube por detrás del encabezado. */
-.hero { margin-top: calc(-1 * var(--header-h)); }
 .hero__copy {
   min-height: 72svh;
   padding: calc(var(--header-h) + 24px) 0 26px;
@@ -1562,9 +1546,6 @@ h1, h2, h3 { text-wrap: balance; }
   }
   .hero__copy > * { max-width: 44rem; }
   .hero__media img { object-position: 62% 40%; }
-  .site-header:not(.is-stuck) .site-nav a { color: #fff; }
-  .site-header:not(.is-stuck) .site-nav a::after { background: #fff; }
-  .site-header:not(.is-stuck) .nav-dot { color: rgba(255, 255, 255, 0.7); }
   .hero__media::after {
     background:
       linear-gradient(to bottom, rgba(5, 14, 36, 0.55) 0, rgba(5, 14, 36, 0) 160px),
@@ -1685,4 +1666,33 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 719px) {
   .nosotros__grid { grid-template-columns: 1fr; gap: 24px; }
   .nosotros__foto { max-width: 340px; width: 100%; margin-inline: auto; }
+}
+
+/* ---- Foto del inicio entera ----
+   La foto se ve completa, sin recorte ni cortina, debajo del encabezado; el
+   texto y los botones arrancan abajo de la foto, sobre el azul. En la compu
+   la foto se limita al alto de la pantalla para que entre entera de un
+   vistazo, y lo que sobra a los costados queda en azul. */
+.hero { margin-top: 0; }
+.hero__inner { min-height: 0; }
+.hero__media {
+  position: static;
+  order: -1;
+  overflow: visible;
+  background: transparent;
+}
+.hero__media::after { display: none; }
+.hero__media img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-h));
+  margin-inline: auto;
+  object-fit: contain;
+  animation: none;
+}
+.hero__copy { min-height: 0; padding: 28px 0 36px; justify-content: flex-start; }
+@media (min-width: 960px) {
+  .hero__copy { min-height: 0; padding: 40px 0 52px; }
 }
