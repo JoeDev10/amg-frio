@@ -64,7 +64,7 @@ En la descripción Google no permite links ni promociones. No pongas el teléfon
 | Campo | Qué poner |
 | --- | --- |
 | Teléfono | `+54 9 11 5730-3266` |
-| Sitio web | `https://joedev10.github.io/amg-frio/` |
+| Sitio web | `https://amgfrio.com/` |
 | WhatsApp | El mismo número. Google tiene un campo aparte para el chat. |
 
 El sitio web conviene actualizarlo el día que haya dominio propio.
@@ -217,7 +217,7 @@ preventiva e informe.
 Armamos la propuesta según tus instalaciones. Consultanos por WhatsApp.
 ```
 
-Botón: **Más información** → `https://joedev10.github.io/amg-frio/#mantenimiento`
+Botón: **Más información** → `https://amgfrio.com/#mantenimiento`
 
 ---
 

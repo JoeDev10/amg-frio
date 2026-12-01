@@ -7,7 +7,7 @@
 window.SITE_CONFIG = {
   businessName: "AMG Frío",
   /* URL pública del sitio. La usan el canonical, Open Graph y el schema. */
-  siteUrl: "https://joedev10.github.io/amg-frio/",
+  siteUrl: "https://amgfrio.com/",
   logoLines: ["AMG", "FRIO"],
   tagline: "Refrigeración y Climatización",
   technicianName: "Martín",

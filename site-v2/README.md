@@ -1,6 +1,6 @@
 # AMG Frío
 
-Sitio estático de una página para AMG Frío (refrigeración y climatización, base en Berazategui). HTML, CSS y JavaScript, sin framework ni dependencias. Se publica en GitHub Pages: [https://joedev10.github.io/amg-frio/](https://joedev10.github.io/amg-frio/).
+Sitio estático de una página para AMG Frío (refrigeración y climatización, base en Berazategui). HTML, CSS y JavaScript, sin framework ni dependencias. Se publica en GitHub Pages: [https://amgfrio.com/](https://amgfrio.com/).
 
 ## Verlo en tu computadora
 
