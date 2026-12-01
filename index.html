@@ -1694,33 +1694,110 @@ h1, h2, h3 { text-wrap: balance; }
   .nosotros__foto { max-width: 340px; width: 100%; margin-inline: auto; }
 }
 
-/* ---- Foto del inicio entera ----
-   La foto se ve completa, sin recorte ni cortina, debajo del encabezado; el
-   texto y los botones arrancan abajo de la foto, sobre el azul. En la compu
-   la foto se limita al alto de la pantalla para que entre entera de un
-   vistazo, y lo que sobra a los costados queda en azul. */
-.hero { margin-top: 0; }
+/* ---- Inicio estilo concesionaria, con la foto entera ----
+   Como hudsoncars.com.ar: el encabezado va transparente encima de la foto
+   (se vuelve blanco apenas se baja o se abre el menú) y el texto va sobre la
+   parte de abajo de la foto, que se oscurece solo ahí. La foto no se
+   recorta: se muestra entera y, en la compu, lo que sobra a los costados se
+   rellena con la misma foto desenfocada (la pone main.js en --hero-img). */
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) {
+  background: linear-gradient(to bottom, rgba(5, 14, 36, 0.55), rgba(5, 14, 36, 0));
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__name,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__tag { color: #fff; }
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .brand__mark { filter: brightness(0) invert(1); }
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::before,
+.site-header:not(.is-stuck):not(:has(.site-nav.is-open)) .burger::after { background: #fff; }
+
+.hero { margin-top: calc(-1 * var(--header-h)); background: #071536; }
 .hero__inner { min-height: 0; }
 .hero__media {
-  position: static;
+  position: relative;
+  inset: auto;
   order: -1;
-  overflow: visible;
+  overflow: hidden;
   background: transparent;
 }
-.hero__media::after { display: none; }
 .hero__media img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  max-height: calc(100svh - var(--header-h));
-  margin-inline: auto;
   object-fit: contain;
   animation: none;
 }
-.hero__copy { min-height: 0; padding: 28px 0 36px; justify-content: flex-start; }
+/* Solo se oscurece arriba (logo) y abajo (donde se apoya el texto). */
+.hero__media::after {
+  display: block;
+  background: linear-gradient(to bottom,
+    rgba(5, 14, 36, 0.55) 0,
+    rgba(5, 14, 36, 0) 90px,
+    rgba(5, 14, 36, 0) 55%,
+    rgba(7, 21, 54, 0.85) 88%,
+    #071536 100%);
+}
+/* En el celu el texto se apoya sobre el último tramo de la foto. */
+.hero__copy {
+  min-height: 0;
+  margin-top: -84px;
+  padding: 0 0 32px;
+  justify-content: flex-start;
+}
+
+/* En la compu la foto ocupa la pantalla entera a lo alto y el texto va
+   encima, abajo a la izquierda. */
+@media (min-width: 720px) {
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    z-index: 0;
+    background: var(--hero-img, none) center / cover no-repeat;
+    filter: blur(28px) brightness(0.55) saturate(1.1);
+  }
+  .hero__inner { display: grid; }
+  .hero__media,
+  .hero__copy { grid-area: 1 / 1; }
+  .hero__media {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    overflow: visible;
+  }
+  .hero__media img {
+    width: auto;
+    max-width: 100%;
+    max-height: 100svh;
+    min-height: 560px;
+    margin-inline: auto;
+  }
+  .hero__media::after {
+    background:
+      linear-gradient(to bottom, rgba(5, 14, 36, 0.55) 0, rgba(5, 14, 36, 0) 150px),
+      linear-gradient(to bottom, rgba(5, 14, 36, 0) 45%, rgba(5, 14, 36, 0.82) 100%);
+  }
+  .hero__copy {
+    z-index: 2;
+    align-self: end;
+    margin-top: 0;
+    padding: calc(var(--header-h) + 24px) 0 56px;
+  }
+  /* Detrás del texto, una sombra suave para que se lea sobre cualquier foto. */
+  .hero__inner::after {
+    content: "";
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: stretch;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(5, 14, 36, 0.55) 0, rgba(5, 14, 36, 0.15) 55%, rgba(5, 14, 36, 0) 75%);
+  }
+}
 @media (min-width: 960px) {
-  .hero__copy { min-height: 0; padding: 40px 0 52px; }
+  .site-header:not(.is-stuck) .site-nav a { color: #fff; }
+  .site-header:not(.is-stuck) .site-nav a::after { background: #fff; }
+  .site-header:not(.is-stuck) .nav-dot { color: rgba(255, 255, 255, 0.7); }
+  .hero__copy { min-height: 0; padding-bottom: 64px; }
 }
 
 </style>
@@ -2811,6 +2888,17 @@ window.SITE_CONFIG = {
     var lines = cfg.logoLines || ["AMG", "FRIO"];
     el.innerHTML = lines.map(esc).join("<br>");
   });
+
+  /* La foto del inicio, desenfocada, rellena los costados en la compu. Se
+     toma de la misma imagen para no cargarla dos veces. */
+  var heroImg = document.querySelector(".hero__media img");
+  var hero = document.querySelector(".hero");
+  if (heroImg && hero) {
+    var ponerFondo = function () {
+      hero.style.setProperty("--hero-img", 'url("' + (heroImg.currentSrc || heroImg.src) + '")');
+    };
+    if (heroImg.complete) ponerFondo(); else heroImg.addEventListener("load", ponerFondo);
+  }
 
   document.querySelectorAll("[data-wa]").forEach(function (el) {
     var key = el.getAttribute("data-wa");

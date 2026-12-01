@@ -114,6 +114,17 @@
     el.innerHTML = lines.map(esc).join("<br>");
   });
 
+  /* La foto del inicio, desenfocada, rellena los costados en la compu. Se
+     toma de la misma imagen para no cargarla dos veces. */
+  var heroImg = document.querySelector(".hero__media img");
+  var hero = document.querySelector(".hero");
+  if (heroImg && hero) {
+    var ponerFondo = function () {
+      hero.style.setProperty("--hero-img", 'url("' + (heroImg.currentSrc || heroImg.src) + '")');
+    };
+    if (heroImg.complete) ponerFondo(); else heroImg.addEventListener("load", ponerFondo);
+  }
+
   document.querySelectorAll("[data-wa]").forEach(function (el) {
     var key = el.getAttribute("data-wa");
     var message = (cfg.messages && cfg.messages[key]) || (cfg.messages && cfg.messages.general) || "";
