@@ -1788,3 +1788,33 @@ h1, h2, h3 { text-wrap: balance; }
 #mantenimiento,
 #diagnostico,
 #preguntas { background: #fff; }
+
+/* Quiénes somos: la experiencia de Martín en cuatro tarjetas cortas,
+   en vez de un currículum. Dos por fila; en el celu, una debajo de otra. */
+.nosotros__grid { align-items: start; }
+.nosotros__datos {
+  list-style: none;
+  margin: 20px 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.nosotros__datos li {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cyan);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.nosotros__datos strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.nosotros__datos span { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+@media (max-width: 519px) {
+  .nosotros__datos { grid-template-columns: 1fr; }
+}
